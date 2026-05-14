@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Personal data - do not commit
+*.csv
+
+# Editor artifacts
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# OS
+Thumbs.db

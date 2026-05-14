@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hams - Ahmedabad Amateur Radio Club</title>
+  <meta name="description" content="List of licensed Ham Radio operators active in Gujarat. Searchable and filterable by city.">
+  <link rel="icon" href="logoAARC.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="logoAARC.png" alt="Ahmedabad Amateur Radio Club" class="nav-logo-img">
+    </a>
+    <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="hams.html">Hams</a></li>
+      <li><a href="repeater.html">Repeater</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="section-label">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><circle cx="6" cy="6" r="6"/></svg>
+        Gujarat Operators
+      </div>
+      <h1>Licensed Ham Radio Operators</h1>
+      <p class="lead">Here is a list of all licensed Ham Radio Operators active in the state of Gujarat. All Hams listed below have consented to share this information. If you are a licensed Ham who would like to join this list, use the <a href="contact.html">Contact page</a>.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+
+      <div class="filter-row" role="search" aria-label="Filter ham operators">
+        <input
+          type="search"
+          id="search"
+          placeholder="Search by name or callsign..."
+          aria-label="Search by name or callsign"
+          autocomplete="off"
+        >
+        <select id="city-filter" aria-label="Filter by city">
+          <option value="">All Cities</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" aria-label="Licensed ham radio operators in Gujarat">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Callsign</th>
+              <th scope="col">City</th>
+            </tr>
+          </thead>
+          <tbody id="hams-tbody">
+            <tr>
+              <td colspan="3" style="text-align:center; color:var(--muted); padding:2rem;">Loading operators...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p id="result-count" style="margin-top:1rem; font-size:0.875rem; color:var(--muted);"></p>
+
+    </div>
+  </section>
+
+  <section style="padding-top:0; padding-bottom:5rem;">
+    <div class="container">
+      <div class="divider"></div>
+      <p style="color:var(--muted); margin-bottom:1.5rem;">Are you a licensed Ham in Gujarat and not yet on this list? We would love to add you.</p>
+      <a href="contact.html" class="btn btn-primary">Request to Join the List</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">Ahmedabad Amateur Radio Club</span>
+        <span class="footer-copy">Copyright &copy; 2026 Ahmedabad Amateur Radio Club. All rights reserved.</span>
+      </div>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/aarchams.org" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://twitter.com/aarchams" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="nav.js"></script>
+<script>
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  const allHams = [{"callsign":"VU3HXF","name":"Abhishek Kakkar","city":"Ahmedabad"},{"callsign":"VU2MAU","name":"Adhir Saiyadh","city":"Ahmedabad"},{"callsign":"VU3IYQ","name":"Akash Bhatt","city":"Ahmedabad"},{"callsign":"VU3OZK","name":"Ankit Shah","city":"Ahmedabad"},{"callsign":"VU3ZTQ","name":"C.M. Parmar","city":"Ahmedabad"},{"callsign":"VU2JCI","name":"Dharmesh Sodagar","city":"Ahmedabad"},{"callsign":"VU2UTZ","name":"Dinyar R Karanjia","city":"Ahmedabad"},{"callsign":"VU2SZJ","name":"Dr. Rupesh Vasani","city":"Ahmedabad"},{"callsign":"VU3JFK","name":"Komal Harsh Gajjar","city":"Ahmedabad"},{"callsign":"VU3HHV","name":"Krutik Virani","city":"Ahmedabad"},{"callsign":"VU3MKH","name":"Malav Shah","city":"Ahmedabad"},{"callsign":"VU2EHB","name":"Nikhilesh Shah","city":"Ahmedabad"},{"callsign":"VU3RHJ","name":"Rajesh Gajjar","city":"Ahmedabad"},{"callsign":"VU3JJK","name":"Sonal Dharmeshbhai Sodagar","city":"Ahmedabad"},{"callsign":"VU3ZUG","name":"Anopsinh B Gohil","city":"Bhavnagar"},{"callsign":"VU2WKN","name":"Kartik Dave","city":"Bhavnagar"},{"callsign":"VU2LB","name":"Lalitkumar Diwakar","city":"Bhavnagar"},{"callsign":"VU3URT","name":"Ashokbhai Kishorbhai Bagga","city":"Bhuj"},{"callsign":"VU3OZU","name":"Dr. Jitendra Trivedi","city":"Dubai"},{"callsign":"VU3ZTT","name":"Anjana Nimavat","city":"Gandhinagar"},{"callsign":"VU3UTL","name":"Ashvinkumar M. Vyas","city":"Gandhinagar"},{"callsign":"VU3PKA","name":"Dr. Anil Patel","city":"Gandhinagar"},{"callsign":"VU3VFT","name":"Dr. Mahavir Nimavat","city":"Gandhinagar"},{"callsign":"VU2JGI","name":"Jagdish Pandya","city":"Gandhinagar"},{"callsign":"VU3IKI","name":"Kanaiyalal Karshanbhai Patel","city":"Gandhinagar"},{"callsign":"VU2EIG","name":"Laxmansinh Adaji Rajput","city":"Gandhinagar"},{"callsign":"VU3OZW","name":"Nanubhai Bhikhabhai Nadoda","city":"Gandhinagar"},{"callsign":"VU2CPV","name":"Pravin Valera","city":"Gandhinagar"},{"callsign":"VU3KPH","name":"S H Kahar","city":"Gandhinagar"},{"callsign":"VU3DHX","name":"Suraj Kotecha","city":"Gandhinagar"},{"callsign":"VU3VDC","name":"Vithal Ajmera","city":"Gandhinagar"},{"callsign":"VU3XGF","name":"Kaishik Jogidas","city":"Jamnagar"},{"callsign":"VU3INJ","name":"Indrajit Sinh","city":"Junagadh"},{"callsign":"VU3HXJ","name":"Dhaval Bharatkumar Majithia","city":"Porbandar"},{"callsign":"VU3XUP","name":"Abhay Karia","city":"Rajkot"},{"callsign":"VU3LXF","name":"Bhavesh Basantani","city":"Rajkot"},{"callsign":"VU2BGH","name":"Bhogilal Gondalia","city":"Rajkot"},{"callsign":"VU3DND","name":"Dhyey Gondalia","city":"Rajkot"},{"callsign":"VU3DGA","name":"Gaurang M. Pandya","city":"Rajkot"},{"callsign":"VU3JFJ","name":"Janvi Rajendra Adiecha","city":"Rajkot"},{"callsign":"VU3LXE","name":"Jay Mody","city":"Rajkot"},{"callsign":"VU3VJJ","name":"Jayraj","city":"Rajkot"},{"callsign":"VU3HVA","name":"K V Kotak","city":"Rajkot"},{"callsign":"VU3NNU","name":"Kishorkumar Ardeshna","city":"Rajkot"},{"callsign":"VU3OZR","name":"Meena Rajendra Adiecha","city":"Rajkot"},{"callsign":"VU3DMG","name":"Meet Hariyani","city":"Rajkot"},{"callsign":"VU3JFN","name":"Namita Rajendra Adiecha","city":"Rajkot"},{"callsign":"VU3OZO","name":"Naresh Jivanlal Adiecha","city":"Rajkot"},{"callsign":"VU3JFP","name":"Palak Naresh Adiecha","city":"Rajkot"},{"callsign":"VU3OEB","name":"Pratik Nimbark","city":"Rajkot"},{"callsign":"VU2JF","name":"Rajendra Jivanlal Adiecha","city":"Rajkot"},{"callsign":"VU3HML","name":"Ramesh","city":"Rajkot"},{"callsign":"VU3HZS","name":"Uttam Bhalsod","city":"Rajkot"},{"callsign":"VU2JRT","name":"Jagdishe Mehta","city":"Surat"},{"callsign":"VU2TPF","name":"Jignesh Doshi","city":"Surat"},{"callsign":"VU2TPC","name":"Jitendra Jariwala","city":"Surat"},{"callsign":"VU3KLP","name":"Kalpana Mehta","city":"Surat"},{"callsign":"VU2MOJ","name":"Mansukh Nariya","city":"Surat"},{"callsign":"VU3EFL","name":"Umesh Tarsariya","city":"Surat"},{"callsign":"VU3CNF","name":"Vivek Chauhan","city":"Surendranagar"},{"callsign":"VU2QBX","name":"Chirag Bakshi","city":"Vadodara"},{"callsign":"VU2OPX","name":"Shardul","city":"Vadodara"},{"callsign":"VU2VMJ","name":"Virdevsinhji M. Jadeja","city":"Vadodara"},{"callsign":"VU2HOC","name":"Dr. Hosi S Govekar","city":"Valsad"},{"callsign":"VU3MNP","name":"Dr. Mahesh Patel","city":"Valsad"}];
+
+  function populateCityFilter() {
+    const cities = [...new Set(allHams.map(h => h.city))].sort();
+    const sel = document.getElementById('city-filter');
+    cities.forEach(city => {
+      const opt = document.createElement('option');
+      opt.value = city;
+      opt.textContent = city;
+      sel.appendChild(opt);
+    });
+  }
+
+  function renderTable(hams) {
+    const tbody = document.getElementById('hams-tbody');
+    const count = document.getElementById('result-count');
+
+    if (hams.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:2.5rem;">No operators match your search.</td></tr>';
+      count.textContent = '';
+      return;
+    }
+
+    tbody.innerHTML = hams.map(h => `
+      <tr>
+        <td>${escHtml(h.name)}</td>
+        <td><span class="callsign">${escHtml(h.callsign)}</span></td>
+        <td>${escHtml(h.city)}</td>
+      </tr>
+    `).join('');
+
+    count.textContent = `Showing ${hams.length} of ${allHams.length} operator${allHams.length !== 1 ? 's' : ''}`;
+  }
+
+  function applyFilters() {
+    const q = document.getElementById('search').value.trim().toLowerCase();
+    const city = document.getElementById('city-filter').value;
+
+    const filtered = allHams.filter(h => {
+      const matchQ = !q ||
+        h.name.toLowerCase().includes(q) ||
+        h.callsign.toLowerCase().includes(q);
+      const matchCity = !city || h.city === city;
+      return matchQ && matchCity;
+    });
+
+    renderTable(filtered);
+  }
+
+  document.getElementById('search').addEventListener('input', applyFilters);
+  document.getElementById('city-filter').addEventListener('change', applyFilters);
+
+  populateCityFilter();
+  renderTable(allHams);
+</script>
+</body>
+</html>
